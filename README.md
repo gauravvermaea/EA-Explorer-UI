@@ -1,50 +1,28 @@
-# EA Explorer · UI prototype
+# EA Explorer · clickable demo
 
-A clickable prototype of EA Explorer's screens with sample data. Nothing to install and no server: **double-click
-`index.html`** (or open it in any browser). It runs from the file alone.
+EA Explorer's own screens, signed in as the EA Administrator (a Super Admin), working on sample data in the browser.
+Nothing to install and no server: open **index.html**, or the website:
+[gauravvermaea.github.io/EA-Explorer-UI](https://gauravvermaea.github.io/EA-Explorer-UI/).
 
-## What is in it
+Every screen is the product's own; what the server would answer is answered in the browser from the sample data, and
+what you change stays in the tab until you reload it.
 
-**Protea Insurance** (an invented South African insurer, the same company the tutorials use).
+## The sample data
 
-| | Projects | Models |
-|---|---|---|
-| 🏛 | **Master Demo Project**: every tab filled in (phases, charter, stakeholders, key questions, principles, governance log, tasks, plan, sign-off, documents) | **Master Demo Model**: every one of the 20 entity types filled in, with relationships, views and reports. 104 entities, 110 relationships |
-| 📋 | Claims Modernisation | Claims Modernisation: Baseline (locked) and Claims Modernisation: Target |
-| ☁ | Cloud Migration 2027 | Cloud Migration Landscape |
-| 📚 | (library) | HR reference model (Soetdoring Group), from the HR starter pack |
+Protea Insurance, the product's invented insurer:
 
-You can click through every screen and use the following:
-
-- **Edit in the grid:** change cells, **+ Row**, **Save**, then **Commit** in Uncommitted changes.
-- **Entities:** details, relations, rules, history and a graph you can walk.
-- **Standard views:** layered, capability map, claims process and motivation, drawn from the model.
-- **Reports:** capability heat map, application portfolio (TIME), roadmap, application cost and risk register.
-- **Compare models:** the claims baseline against its target.
-- **Model library:** industry packs, and **Create a model from this**.
-- **New projects and models:** create them, then tick ADM steps and sign deliverables off.
-
-Changes stay in the browser tab; **Reset demo data** in the yellow band puts the sample back.
-
-## Demos
-
-**▶ Demos** (top right) lists a guided, clickable tour for each function: it opens the page, points at what to look at,
-and says what it does. Press **Next**, or click around at any step.
-
-## The rule
-
-Every new UI function in EA Explorer gets a clickable demo here (owner, 28 Dec 2026: "Moving forward I want all new UI
-functions to have clicable demos"). See [CLAUDE.md](CLAUDE.md) for how to add one.
-
-## Files
-
-| File | What it is |
+| Projects | Models |
 |---|---|
-| `index.html` | The page: open it |
-| `css/app.css` | The look: EA Explorer's own colours and spacing |
-| `js/data.js` | The sample data: the metamodel, the five models, the three projects |
-| `js/app.js` | Every screen and the router (`#/project/p-master/phases`, `#/model/m-master/grid/Capability` …) |
-| `js/demos.js` | The demos and the tour that plays them |
-| `tests/prototype.test.mjs` | The checks: `node --test` in this folder (Node 18 or later, nothing to install) |
+| **Master Demo Project**: the TOGAF ADM with every phase's steps, deliverables and documents, people, principles, key questions, stakeholders and sign-off | **Master Demo Model**: Protea's whole architecture on ArchiMate 4, 308 entities and 604 relationships in every layer |
+| Claims Modernisation | Claims Modernisation: Baseline (locked) and Target |
+| Cloud Migration 2027 | Cloud Migration Landscape |
+| | HR reference model (Soetdoring Group), in the model library |
 
-Everything here is invented sample data. Licence: see [LICENSE](LICENSE).
+People and access come from a demo Keycloak: **System Admin › Users and roles**, and **Change in Keycloak** opens its
+console (details, credentials, role mapping, groups).
+
+## How it is made
+
+From the EA Explorer repository: `services/web/demo` holds the demo's API in the browser, its sample data (made from the
+product's own seed by `make_seed.py`) and `build.mjs`, which builds the screens with it into this folder. Every new screen
+in EA Explorer comes here with the data it needs (EA Explorer decision D1329). Licence: see [LICENSE](LICENSE).
