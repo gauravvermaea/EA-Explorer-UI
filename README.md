@@ -7,6 +7,8 @@ Nothing to install and no server: open **index.html**, or the website:
 Every screen is the product's own; what the server would answer is answered in the browser from the sample data, and
 what you change stays in the tab until you reload it.
 
+To see these screens explained, watch the 30-minute demo: [youtu.be/N18JiQhTgUY](https://youtu.be/N18JiQhTgUY).
+
 ## The sample data
 
 Protea Insurance, the product's invented insurer:
